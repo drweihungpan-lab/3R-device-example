@@ -38,6 +38,8 @@ Running the generator twice writes byte-identical data (SHA-256 `92031a201aaae60
 python3 data/generate_data.py
 ```
 
+[`data/device_counts_bad.csv`](data/device_counts_bad.csv) is deliberately wrong: a few rows of the same data with the column `count` instead of `daily_count`. Session 4 uploads it to the API to see an HTTP 422.
+
 ## Checks
 
 Stages 5–7 pass their own tests, run by [CI](.github/workflows/ci.yml) on every push and pull request. The branch `demo/cleanup-drops-zero-days` is the Session 3 demonstration: its pull request shows CI failing. It is never merged.
